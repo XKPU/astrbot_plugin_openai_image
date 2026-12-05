@@ -17,9 +17,8 @@
 - [聊天命令](#聊天命令)
 - [使用限制](#使用限制)
 - [可视化配置](#可视化配置)
-- [代码结构](#代码结构)
-- [参考图下载](#参考图下载)
 - [错误提示](#错误提示)
+- [文档列表](#文档列表)
 - [社区贡献者](#社区贡献者)
   - [代码贡献](#代码贡献)
 - [许可证](#许可证)
@@ -159,47 +158,15 @@ node build-nospawn.mjs
 
 `build-nospawn.mjs` 不使用子进程调用打包器，而是先用 `@vue/compiler-sfc` 把 `.vue` 编译到 `.build-tmp/`，再直接运行 `node_modules/@esbuild/win32-x64/esbuild.exe` 打包到 `views/config/assets/`，适合受限环境；具备完整权限时也可直接用 `npx vite build`。
 
-## 代码结构
-
-```
-main.py            # 插件入口：注册、工具绑定、聊天命令、区域管理、Web API
-src/
-  commands.py      # 聊天命令解析与结果拆分
-  access.py        # 黑白名单、每日额度与签到
-  constants.py     # 工具名、润色提示词、响应字段常量
-  config_access.py # 配置读取、模型计划与请求构造
-  api_client.py    # 生成 / 编辑 / 润色请求
-  reference_images.py # 参考图安全下载与校验
-  tools.py         # LLM 工具定义
-  response_utils.py# 响应解析与图像提取
-  web_config.py    # 模板键补写与配置记录
-vue/               # 配置页 Vue 源码与构建脚本
-views/
-  config/          # 可视化配置视图（构建产物）
-```
-
-常见响应路径：
-
-- `data` — 兼容 `data[].url` 与 `data[].b64_json`
-- `data.0.url` — 仅取第一张图像的 URL
-- `data.url` — `data` 为对象时使用
-
-## 参考图下载
-
-插件读取消息图片、引用图片与图片链接时，统一走内置的安全下载器，并受以下限制：
-
-- 仅允许公网 HTTP(S) 地址，禁止内网、回环、链路本地与云元数据地址，重定向后会重新校验
-- 仅允许 80、443、8080、8443 端口（接口返回的图片 URL 不受端口限制，但仍禁止内网地址）
-- 单张图片不超过 20 MiB，且必须是 PNG / JPEG / WEBP / GIF / BMP
-- 只接受未压缩传输（`Content-Encoding: identity`），不支持 gzip / br / deflate 响应的图片
-- 单个文件 15 秒超时，整条消息的多张图片共用 20 秒总预算
-- 不走系统代理（环境变量中的 `HTTP_PROXY` 等对取图无效），且仅使用 IPv4 解析，纯 IPv6 图床无法取图
-
-消息中直接附带的图片会先解析为 Base64，因此不受上述网络限制；本地文件只允许读取 AstrBot 数据目录内的缓存图片。
-
 ## 错误提示
 
 聊天中只会出现通用提示（如「图像生成失败，请稍后重试或联系管理员查看日志。」）。接口响应内容、来源与模型标识、密钥、图片链接与异常堆栈等细节一律仅写入 AstrBot 日志，便于排查而不泄露给用户。
+
+## 文档列表
+
+- [支持文档](docs/SUPPORT.md)
+- [更新日志](docs/CHANGELOG.md)
+- [安全政策](docs/SECURITY.md)
 
 ## 社区贡献者
 
