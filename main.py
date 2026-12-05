@@ -34,7 +34,7 @@ from .src.response_utils import error_result, failure, has_image, result_text
 # must use the metadata name. The version is a fallback for the rare case where
 # the registry entry is unavailable.
 PLUGIN_NAME = "astrbot_plugin_openai_image"
-PLUGIN_VERSION = "1.1.4"
+PLUGIN_VERSION = "1.1.5"
 
 
 @register(

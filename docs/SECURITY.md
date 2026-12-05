@@ -1,6 +1,6 @@
 # 安全政策
 
-扩展的一般说明见 [README.md](README.md)。
+插件的一般说明见 [README.md](README.md)。
 
 ## 支持的版本
 

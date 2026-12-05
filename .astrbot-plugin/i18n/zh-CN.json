@@ -1,0 +1,10 @@
+{
+  "metadata": {
+    "display_name": "OpenAI 兼容图像生成与编辑"
+  },
+  "views": {
+    "config": {
+      "title": "OpenAI 兼容绘图"
+    }
+  }
+}
